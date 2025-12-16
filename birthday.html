@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kashish ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Lora:ital,wght@0,400;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ff8fa3;
+            --dark-pink: #ff4d6d;
+            --soft-white: #fff5f6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--soft-white);
+            font-family: 'Lora', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            color: #444;
+        }
+
+        /* Birthday Card Container */
+        .card {
+            max-width: 500px;
+            width: 90%;
+            background: white;
+            padding: 50px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(255, 143, 163, 0.2);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid #fff0f3;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--dark-pink);
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        .sub-text {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .heart-main {
+            font-size: 50px;
+            color: var(--dark-pink);
+            margin: 20px 0;
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .message {
+            line-height: 1.8;
+            font-size: 1.15rem;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .btn-surprise {
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Lora', serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.05);
+            background: #ff0a54;
+        }
+
+        /* Floating Hearts Animation */
+        .floating-heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: float Up 5s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #special-note {
+            display: none;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ffe5ec;
+            color: var(--dark-pink);
+            font-weight: bold;
+            font-size: 1.4rem;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="sub-text">Happy Birthday To My Best Part</div>
+        <h1>Kashish ❤️</h1>
+        
+        <div class="heart-main">❤️</div>
+
+        <div class="message">
+            30 December is the most special day because <br>
+            God sent a beautiful soul like you into this world. <br><br>
+            Kashish, you make my life complete. <br>
+            I wish you all the happiness you deserve.
+        </div>
+
+        <button class="btn-surprise" onclick="startCelebration()">Meri Taraf Se Ek Tohfa</button>
+
+        <div id="special-note">
+            I Love You So Much, Kashish! <br>
+            Hamesha Muskurati Rehna ✨
+        </div>
+    </div>
+
+    <script>
+        function startCelebration() {
+            // Show the hidden message
+            document.getElementById('special-note').style.display = 'block';
+            
+            // Shower of hearts
+            for (let i = 0; i < 40; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+            
+            // Button ko hide karna ho toh:
+            document.querySelector('.btn-surprise').style.display = 'none';
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        // Background mein halke halke dil udte rahenge
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
